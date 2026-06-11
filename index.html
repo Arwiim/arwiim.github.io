@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai · Estambul · Göreme — Itinerario Jun/Jul 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1d2142;
+  --dusk:#4a3a6b;
+  --dawn:#c9694f;
+  --sand:#f6efe2;
+  --paper:#fffdf8;
+  --ink:#28253a;
+  --muted:#6f6a80;
+  --amber:#c98a2e;       /* Dubai */
+  --teal:#1f7a72;        /* Estambul / İznik */
+  --rock:#b65c43;        /* Göreme */
+  --gold:#a87718;        /* Dubai final */
+  --line:#e4d9c4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.6}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* ───────── HERO ───────── */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--night) 0%,#3a3060 38%,#8c4a63 68%,var(--dawn) 88%,#e8a06b 100%);color:#fff;padding:0}
+.hero-inner{max-width:1060px;margin:0 auto;padding:72px 24px 0;position:relative;z-index:2}
+.hero .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f0c98f;margin-bottom:18px}
+.hero h1{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:500;color:#f6cf9a}
+.hero .sub{margin-top:18px;font-size:clamp(15px,2vw,18px);color:#e9ddf0;max-width:560px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .meta span{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;backdrop-filter:blur(2px)}
+.sky{display:block;width:100%;height:auto;margin-top:-8px;position:relative;z-index:1}
+.balloon{animation:drift 9s ease-in-out infinite}
+.balloon.b2{animation-duration:12s;animation-delay:-3s}
+.balloon.b3{animation-duration:10.5s;animation-delay:-6s}
+.star{animation:twinkle 3.4s ease-in-out infinite}
+.star.s2{animation-delay:-1.2s}.star.s3{animation-delay:-2.3s}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ───────── RUTA RESUMEN ───────── */
+.route{background:var(--night);color:#efe7f5;padding:18px 24px}
+.route-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.route b{color:#f6cf9a;font-weight:600}
+.route .arrow{color:#8b80a8}
+
+/* ───────── NAV ───────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1060px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
+nav a:hover,nav a:focus-visible{background:var(--sand);color:var(--ink)}
+nav a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+nav a .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* ───────── SECCIONES ───────── */
+main{max-width:1060px;margin:0 auto;padding:0 24px 80px}
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.sec-head .tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-radius:6px;padding:4px 10px}
+.sec-intro{color:var(--muted);max-width:680px;margin-bottom:28px;font-size:15px}
+.scene{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:28px;border:1px solid var(--line)}
+
+/* timeline */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.day{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(40,37,58,.04)}
+.day::before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--accent,var(--teal));border:3px solid var(--sand)}
+.day h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.date{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:#fff;background:var(--accent,var(--teal));padding:3px 9px;border-radius:6px;letter-spacing:.04em}
+.day p{font-size:14.5px;color:#4d4960;margin-top:8px}
+.day .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;font-weight:600;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:#5c5670}
+.chip.cost{background:#fbf3e2;border-color:#ecd9ae;color:#8a6512}
+.chip.must{background:var(--accent,var(--teal));border-color:transparent;color:#fff}
+.chip.free{background:#e7f2ee;border-color:#bcd9cf;color:#1f6b53}
+.note{background:#fbf6ea;border:1px dashed #d9c79a;border-radius:12px;padding:14px 18px;font-size:13.5px;color:#6e5d34;margin:6px 0 20px}
+
+/* secciones con acento propio */
+#semana1{--accent:var(--amber)}
+#estambul{--accent:var(--teal)}
+#goreme{--accent:var(--rock)}
+#dubai2{--accent:var(--gold)}
+
+/* ───────── PRESUPUESTO ───────── */
+.budget{display:grid;gap:10px}
+.brow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+.brow .lbl{font-size:14px;font-weight:600}
+.brow .val{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;color:var(--ink)}
+.brow .bar{grid-column:1/-1;height:7px;border-radius:99px;background:var(--sand);overflow:hidden}
+.brow .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber))}
+.brow .hint{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.total{background:var(--night);color:#fff;border:none}
+.total .lbl{font-family:'Fraunces',serif;font-size:18px}
+.total .val{color:#f6cf9a;font-size:17px}
+.total .hint{color:#beb3d6}
+
+/* ───────── CHECKLIST ───────── */
+.check{display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;font-size:14px;transition:opacity .2s}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--teal);flex:0 0 auto}
+.check input:checked + span{text-decoration:line-through;opacity:.55}
+.check .when{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--rock);border-radius:5px;padding:2px 7px;margin-right:6px;text-decoration:none!important;display:inline-block}
+.check .when.now{background:#b3372f}
+.progress{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+
+/* ───────── TIPS ───────── */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tip h4{font-family:'Fraunces',serif;font-size:17px;margin-bottom:8px}
+.tip p{font-size:13.5px;color:#4d4960}
+
+footer{max-width:1060px;margin:0 auto;padding:30px 24px 56px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:640px){
+  .hero-inner{padding-top:52px}
+  .day{padding:16px}
+  .tl{padding-left:24px}
+  .day::before{left:-21px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ HERO ════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">21 jun — 11 jul 2026 · 21 días · 2 viajeros</p>
+    <h1>Dubai · Estambul<br><em>&amp;</em> Göreme</h1>
+    <p class="sub">De los rascacielos del Golfo a las chimeneas de hadas de Capadocia — con una semana de trabajo remoto, cero globos abordados y todos los amaneceres mirados desde tierra firme.</p>
+    <div class="meta">
+      <span>✈ 3 tramos aéreos</span><span>🏜 Safari obligatorio</span><span>🔮 Museum of the Future</span><span>🎈 Globos desde la terraza</span><span>💵 ~USD 3.100–3.600</span>
+    </div>
+  </div>
+  <!-- escena: amanecer con globos sobre Capadocia -->
+  <svg class="sky" viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Globos aerostáticos al amanecer sobre Capadocia">
+    <circle class="star" cx="140" cy="40" r="2" fill="#fff"/>
+    <circle class="star s2" cx="320" cy="22" r="1.6" fill="#fff"/>
+    <circle class="star s3" cx="980" cy="35" r="2" fill="#fff"/>
+    <circle class="star s2" cx="1100" cy="70" r="1.4" fill="#fff"/>
+    <circle cx="1010" cy="84" r="30" fill="#fbe7c0" opacity=".95"/>
+    <g class="balloon">
+      <ellipse cx="240" cy="95" rx="40" ry="48" fill="#e0704f"/>
+      <path d="M200 95 Q240 135 280 95" fill="#b65c43"/>
+      <path d="M240 47 v96" stroke="#a44a35" stroke-width="3"/>
+      <path d="M226 138 l6 18 h16 l6 -18" fill="none" stroke="#5a4632" stroke-width="2.5"/>
+      <rect x="228" y="156" width="24" height="16" rx="3" fill="#7a5c3e"/>
+    </g>
+    <g class="balloon b2">
+      <ellipse cx="520" cy="60" rx="28" ry="34" fill="#e8a85c"/>
+      <path d="M492 60 Q520 88 548 60" fill="#c98a2e"/>
+      <path d="M511 90 l4 12 h10 l4 -12" fill="none" stroke="#5a4632" stroke-width="2"/>
+      <rect x="512" y="102" width="16" height="11" rx="2.5" fill="#7a5c3e"/>
+    </g>
+    <g class="balloon b3">
+      <ellipse cx="760" cy="110" rx="22" ry="27" fill="#7fb3a8"/>
+      <path d="M738 110 Q760 132 782 110" fill="#1f7a72"/>
+      <path d="M753 134 l3 10 h8 l3 -10" fill="none" stroke="#5a4632" stroke-width="1.8"/>
+      <rect x="754" y="144" width="12" height="9" rx="2" fill="#7a5c3e"/>
+    </g>
+    <!-- chimeneas de hadas + skyline -->
+    <path d="M0 330 L0 268 Q30 250 48 262 L60 218 Q72 198 84 218 L96 262 Q140 244 170 264 L170 330 Z" fill="#6e4a3f"/>
+    <path d="M150 330 L150 280 L186 240 Q196 226 206 240 L240 280 L240 330 Z" fill="#5d3d34"/>
+    <path d="M1200 330 L1200 230 L1146 230 L1146 180 L1130 180 L1130 140 L1118 96 L1106 140 L1106 188 L1086 188 L1086 246 L1040 246 L1040 330 Z" fill="#3c3357"/>
+    <rect x="960" y="262" width="60" height="68" fill="#473c63"/>
+    <rect x="880" y="282" width="56" height="48" fill="#3c3357"/>
+    <path d="M300 330 Q420 300 540 318 Q700 336 860 314 L1200 330 Z" fill="#8a5a44"/>
+    <path d="M0 330 Q200 312 430 326 Q700 344 1200 322 L1200 330 L0 330 Z" fill="#a4694b"/>
+  </svg>
+</header>
+
+<div class="route">
+  <div class="route-inner">
+    <b>DXB</b><span>solo · remoto</span><span class="arrow">→</span>
+    <b>SAW</b><span>sáb 27/6</span><span class="arrow">→</span>
+    <b>Estambul</b><span>4 noches</span><span class="arrow">→</span>
+    <b>ASR</b><span>mié 1/7</span><span class="arrow">→</span>
+    <b>Göreme</b><span>4 noches</span><span class="arrow">→</span>
+    <b>DXB</b><span>dom 5/7 · 6 noches</span><span class="arrow">→</span>
+    <b>EZE</b><span>sáb 11/7 · 07:40</span>
+  </div>
+</div>
+
+<nav aria-label="Secciones del itinerario">
+  <div class="nav-inner">
+    <a href="#semana1"><span class="dot" style="background:var(--amber)"></span>Dubai remoto</a>
+    <a href="#estambul"><span class="dot" style="background:var(--teal)"></span>Estambul</a>
+    <a href="#goreme"><span class="dot" style="background:var(--rock)"></span>Göreme</a>
+    <a href="#dubai2"><span class="dot" style="background:var(--gold)"></span>Dubai + Abu Dhabi</a>
+    <a href="#presupuesto"><span class="dot" style="background:var(--night)"></span>Presupuesto</a>
+    <a href="#reservas"><span class="dot" style="background:#b3372f"></span>Reservas</a>
+    <a href="#tips"><span class="dot" style="background:var(--dusk)"></span>Tips</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ════════ SEMANA 1 ════════ -->
+<section id="semana1">
+  <div class="sec-head"><h2>Semana 1 — Dubai en modo remoto</h2><span class="tag" style="background:var(--amber)">dom 21 → vie 26 jun · solo</span></div>
+  <p class="sec-intro">Trabajás 17:00–01:00 (horario AR). Tu ventana es <strong>7:00–15:00</strong>: exterior solo hasta ~9:30 (41–45 °C), después todo con aire acondicionado. Airbnb recomendado en Business Bay/Downtown, o Al Barsha y Deira para gastar menos.</p>
+  <div class="tl">
+    <div class="day"><h3><span class="date">DOM 21</span> Llegada 00:35 + base</h3><p>Dormir, instalarse, supermercado (Carrefour/Lulu) y eSIM. Tarde-noche: Dubai Mall y show de fuentes (cada 30 min desde las 18:00) — único día sin trabajo, aprovechalo.</p><div class="chips"><span class="chip free">Fuentes gratis</span><span class="chip">eSIM Virgin/du</span></div></div>
+    <div class="day"><h3><span class="date">LUN 22</span> Old Dubai al alba</h3><p>7:30 en Al Fahidi: callejones históricos, cruce del Creek en <em>abra</em> y souks de especias y oro. A las 11 ya quemás — retirada con honor.</p><div class="chips"><span class="chip cost">Abra AED 1</span><span class="chip">Ir temprano</span></div></div>
+    <div class="day"><h3><span class="date">MAR 23</span> Dubai Frame</h3><p>Vista 360° de la ciudad vieja vs. la nueva, todo climatizado. Abre 9:00.</p><div class="chips"><span class="chip cost">AED 50</span></div></div>
+    <div class="day"><h3><span class="date">MIÉ 24</span> Mall of the Emirates</h3><p>Ski Dubai si querés el delirio de -4 °C con 45 °C afuera, o café mirando la pista.</p><div class="chips"><span class="chip cost">Ski desde AED 200</span><span class="chip">Opcional</span></div></div>
+    <div class="day"><h3><span class="date">JUE 25</span> Etihad Museum</h3><p>La historia de la fundación de EAU, moderno y con poca gente. Alternativa: Dubai Aquarium.</p><div class="chips"><span class="chip cost">AED 25</span></div></div>
+    <div class="day"><h3><span class="date">VIE 26</span> Día puente</h3><p>Pileta, valija, compras. Trabajás hasta la 1:00 AM — mañana se vuela.</p><div class="chips"><span class="chip">Check-in online Pegasus</span></div></div>
+  </div>
+  <div class="note">🛍 A fin de junio arranca <strong>Dubai Summer Surprises</strong>: descuentos en malls y atracciones. Chequeá combos de entradas esa semana.</div>
+</section>
+
+<!-- ════════ ESTAMBUL ════════ -->
+<section id="estambul">
+  <div class="sec-head"><h2>Estambul sin multitudes</h2><span class="tag" style="background:var(--teal)">sáb 27 jun → mar 30 jun · 4 noches</span></div>
+  <svg class="scene" viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silueta de mezquitas y el Bósforo al atardecer">
+    <rect width="1200" height="220" fill="#10666010"/>
+    <rect width="1200" height="220" fill="url(#g1)"/>
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3e3"/><stop offset="1" stop-color="#cfe6e0"/></linearGradient></defs>
+    <circle cx="980" cy="58" r="26" fill="#f0b86c"/>
+    <g fill="#1f7a72">
+      <path d="M180 168 q40 -58 80 0 Z"/><rect x="150" y="92" width="8" height="76"/><rect x="302" y="92" width="8" height="76"/><circle cx="154" cy="88" r="5"/><circle cx="306" cy="88" r="5"/>
+      <path d="M205 110 q15 -22 30 0 l0 58 l-30 0 Z"/>
+      <rect x="120" y="168" width="230" height="22"/>
+    </g>
+    <g fill="#2a6b65">
+      <path d="M560 150 q46 -66 92 0 Z"/><path d="M585 96 q21 -30 42 0 l0 54 l-42 0 Z"/>
+      <rect x="520" y="80" width="7" height="92"/><rect x="688" y="80" width="7" height="92"/><circle cx="523" cy="76" r="4.5"/><circle cx="691" cy="76" r="4.5"/>
+      <rect x="500" y="150" width="212" height="40"/>
+    </g>
+    <g fill="#3b5d6b"><rect x="880" y="120" width="14" height="70"/><path d="M880 120 l7 -26 l7 26 Z"/><circle cx="887" cy="88" r="3"/></g>
+    <path d="M0 190 L1200 190 L1200 220 L0 220 Z" fill="#7db3ad"/>
+    <path d="M70 196 q14 14 28 0 q14 14 28 0 q14 14 28 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+    <g fill="#5a4632"><path d="M740 198 q30 14 60 0 l-6 12 l-48 0 Z"/><rect x="762" y="186" width="5" height="12"/></g>
+  </svg>
+  <p class="sec-intro">Vuelo DXB→Sabiha Gökçen (SAW) el sábado a la tarde (~5 hs, llegada ~19:00). SAW está del lado asiático: 1–1.5 hs a la ciudad en Havaist + tranvía o transfer. Dormir en <strong>Sirkeci o Karaköy</strong> (3–4★ boutique, USD 60–85/noche).</p>
+  <div class="tl">
+    <div class="day"><h3><span class="date">SÁB 27</span> Vuelo + llegada</h3><p>Salida tarde desde DXB (flydubai 14:15 o Pegasus/AJet similares). Check-in, caminata corta por Karaköy y primera cena turca.</p><div class="chips"><span class="chip cost">Vuelo ~USD 150–190 p/p</span><span class="chip">Llevar liras o sacar de ATM</span></div></div>
+    <div class="day"><h3><span class="date">DOM 28</span> Sultanahmet a contramano</h3><p>Santa Sofía apenas abre (entrada turística ~€25, comprar online) → Cisterna Basílica con ticket horario → Mezquita Azul al mediodía (gratis, fuera de rezos) → Gülhane Park. Cena en el callejón de lokantas de Hocapaşa.</p><div class="chips"><span class="chip must">Imperdible</span><span class="chip cost">~€35 p/p entradas</span></div></div>
+    <div class="day"><h3><span class="date">LUN 29</span> El Estambul de los locales</h3><p>Mañana en <strong>Balat y Fener</strong> (casas de colores, antes de las 11) → mezquita de <strong>Süleymaniye</strong>, la obra maestra de Sinan con la mejor vista de la ciudad y una fracción de la gente → Gran Bazar exprés → ferry público a <strong>Kadıköy</strong> (~USD 1): mercado, Moda al atardecer y cena del lado asiático a mitad de precio.</p><div class="chips"><span class="chip free">Süleymaniye gratis</span><span class="chip free">Mejor "crucero" por USD 1</span></div></div>
+    <div class="day"><h3><span class="date">MAR 30</span> Escape: islas o hamam</h3><p>Opción A: <strong>Islas Príncipe</strong> (ferry a Büyükada o la tranquila Heybeliada — bicis, sin autos, mar). Opción B: Üsküdar + Torre de la Doncella + hamam tradicional. Última noche por Galata.</p><div class="chips"><span class="chip cost">Hamam €25–50</span><span class="chip">Ferry con tarjeta Istanbulkart</span></div></div>
+  </div>
+  <div class="note">🍽 No se van sin: kahvaltı (desayuno turco), balık ekmek en Karaköy y künefe de Karaköy Güllüoğlu. Comiendo local: USD 30–40/día los dos.</div>
+</section>
+
+<!-- ════════ GÖREME ════════ -->
+<section id="goreme">
+  <div class="sec-head"><h2>Göreme &amp; Capadocia</h2><span class="tag" style="background:var(--rock)">mié 1 jul → sáb 4 jul · 4 noches</span></div>
+  <p class="sec-intro">Vuelo SAW→Kayseri (1:25 hs, USD 30–60 p/p) + shuttle compartido a Göreme (~USD 12–15 p/p). Dormir en <strong>hotel cueva con terraza panorámica</strong> — es la butaca VIP para ver los globos sin subirse a ninguno. Días de 30–33 °C secos, noches frescas.</p>
+  <div class="tl">
+    <div class="day"><h3><span class="date">MIÉ 1</span> Llegada + Uçhisar</h3><p>En Göreme ~13–14 hs. Tarde: castillo de Uçhisar (el punto más alto de la región) y atardecer en Sunset Point. Cena: testi kebab, el guiso en vasija que rompen frente a ustedes.</p><div class="chips"><span class="chip cost">Uçhisar ~€5</span></div></div>
+    <div class="day"><h3><span class="date">JUE 2</span> Amanecer de globos 🎈 (desde tierra)</h3><p>Despertador 4:45. Café en mano en la <strong>terraza del hotel</strong> mientras 100+ globos despegan entre las 5:00 y las 7:30. Alternativas: Lovers Hill (entrada simbólica) o los miradores de Red Valley/Çavuşin para estar casi solos. Siesta → <strong>Göreme Open Air Museum</strong> a las 16–17 cuando se van los buses → atardecer caminando Rose Valley.</p><div class="chips"><span class="chip must">LA postal del viaje</span><span class="chip free">Gratis o casi</span><span class="chip">Pánico a las alturas: 0 riesgo 😄</span></div></div>
+    <div class="day"><h3><span class="date">VIE 3</span> El lado sur (el secreto)</h3><p>Green Tour (~USD 50–60 p/p con guía y almuerzo) o auto: ciudad subterránea de <strong>Derinkuyu</strong> (8 pisos bajo tierra) → caminata por el <strong>valle de Ihlara</strong> entre acantilados y río (fresco incluso en julio) → monasterio de <strong>Selime</strong>. La zona que los foros recomiendan para escapar de las multitudes.</p><div class="chips"><span class="chip must">Favorito de la comunidad</span><span class="chip cost">~USD 110–120 los dos</span></div></div>
+    <div class="day"><h3><span class="date">SÁB 4</span> Norte tranquilo</h3><p>Si el jueves hubo viento y no volaron: <strong>segunda chance de globos al amanecer</strong>. Después: Paşabağ y Devrent a las 8:00 (chimeneas de hadas), <strong>Avanos</strong> (pueblo alfarero, almuerzo local), Love Valley. Tarde libre o hamam cueva.</p><div class="chips"><span class="chip">Día buffer</span></div></div>
+  </div>
+</section>
+
+<!-- ════════ DUBAI 2 ════════ -->
+<section id="dubai2">
+  <div class="sec-head"><h2>Dubai + Abu Dhabi a fondo</h2><span class="tag" style="background:var(--gold)">dom 5 jul → sáb 11 jul · 6 noches</span></div>
+  <svg class="scene" viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skyline de Dubai con el Burj Khalifa al atardecer">
+    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde8c8"/><stop offset="1" stop-color="#f3c89a"/></linearGradient></defs>
+    <rect width="1200" height="220" fill="url(#g2)"/>
+    <circle cx="220" cy="64" r="30" fill="#ef9a4e"/>
+    <g fill="#3c3357">
+      <path d="M600 220 L600 60 L590 60 L590 36 L584 36 L584 16 L580 2 L576 16 L576 36 L570 36 L570 60 L560 60 L560 220 Z"/>
+      <rect x="530" y="120" width="26" height="100"/><rect x="618" y="108" width="30" height="112"/>
+      <rect x="680" y="140" width="40" height="80"/><rect x="480" y="150" width="34" height="70"/>
+      <path d="M800 220 L800 130 Q830 96 860 130 L860 220 Z"/>
+      <rect x="900" y="124" width="22" height="96"/><rect x="936" y="150" width="30" height="70"/>
+      <rect x="380" y="160" width="44" height="60"/><rect x="320" y="142" width="28" height="78"/>
+    </g>
+    <g fill="#54486f"><rect x="1020" y="156" width="60" height="64"/><path d="M1050 156 l0 -30 q30 4 30 30 Z"/></g>
+    <path d="M0 220 L0 200 Q160 184 360 200 L360 220 Z" fill="#caa06a"/>
+    <path d="M40 200 q24 -20 48 0 q-24 8 -48 0" fill="#b3854e"/>
+  </svg>
+  <p class="sec-intro">Vuelo de regreso ASR→SAW→DXB el domingo (conexión Pegasus, llegada de noche). Hotel 6 noches en Downtown/Business Bay — en verano los 4★ tiran USD 80–130; el Rove Downtown (~USD 75–95) tiene cuartos con vista al Burj.</p>
+  <div class="tl">
+    <div class="day"><h3><span class="date">DOM 5</span> Vuelo Kayseri → Dubai</h3><p>Conexión vía SAW, llegada nocturna. Check-in y a dormir.</p><div class="chips"><span class="chip cost">~USD 170–200 p/p</span></div></div>
+    <div class="day"><h3><span class="date">LUN 6</span> Museum of the Future ⭐</h3><p>Slot horario reservado con anticipación (en verano: primer turno 10:00, último 17:00). Metro Emirates Towers conecta directo por puente. Tarde: Dubai Mall, opcional Burj Khalifa "At the Top" piso 124, y fuentes a las 19:00.</p><div class="chips"><span class="chip must">Obligatorio ✓</span><span class="chip cost">AED 145–159 p/p</span><span class="chip cost">Burj desde AED 159</span></div></div>
+    <div class="day"><h3><span class="date">MAR 7</span> Abu Dhabi (sin vuelo)</h3><p>Bus E100/E101 (AED 25 p/p, 2 hs). Mañana: <strong>Louvre Abu Dhabi</strong> (AED 63–65, joya con AC). Opcional: Qasr Al Watan. Atardecer: <strong>Mezquita Sheikh Zayed</strong> — gratis con slot online, mejor luz 17–19 hs, dress code estricto. Vuelta ~21 hs.</p><div class="chips"><span class="chip free">Mezquita gratis</span><span class="chip cost">~USD 50 los dos</span></div></div>
+    <div class="day"><h3><span class="date">MIÉ 8</span> Safari en el desierto ⭐</h3><p>Mañana de pileta. 15:00 pickup: dune bashing en 4x4, sandboarding, camello, atardecer en las dunas, cena BBQ y shows. Estándar USD 40–60 p/p; premium (Al Marmoom/Platinum Heritage, menos gente) USD 90–140 p/p. Vuelta ~21:30.</p><div class="chips"><span class="chip must">Obligatorio ✓</span></div></div>
+    <div class="day"><h3><span class="date">JUE 9</span> Snorkeling en Fujairah 🐠</h3><p>Salida 6:30 a Snoopy Island (2 hs, Golfo de Omán — el lado bueno para snorkel). Day pass Sandy Beach ~AED 105–150 p/p + equipo AED 60. Peces loro, payaso y tortugas residentes; en el agua antes de las 11. Auto por el día (~USD 40) o tour (~USD 70–90 p/p).</p><div class="chips"><span class="chip">Madrugar = clave</span><span class="chip">Ojo medusas chicas</span></div></div>
+    <div class="day"><h3><span class="date">VIE 10</span> Jet ski + cierre con vista</h3><p>8:00 motos de agua en la Marina/JBR con vista al Burj Al Arab (~AED 250–350 los 30 min por moto). Tarde: pileta y souk Madinat Jumeirah. Noche: cena o trago con vista — At.mosphere (piso 122, consumo mínimo AED 250–400 p/p), CÉ LA VI (trago ~AED 90) o sky lounge del Address. Temprano a la cama: 04:15 salen al aeropuerto.</p><div class="chips"><span class="chip cost">Elegir 1 según presupuesto</span></div></div>
+    <div class="day"><h3><span class="date">SÁB 11</span> Vuelo 07:40 ✈️</h3><p>Check-in online el viernes. Fin del viaje — vuelta a Argentina con el teléfono lleno de globos.</p></div>
+  </div>
+</section>
+
+<!-- ════════ PRESUPUESTO ════════ -->
+<section id="presupuesto">
+  <div class="sec-head"><h2>Presupuesto</h2><span class="tag" style="background:var(--night)">2 personas · USD · sin pasajes desde Argentina</span></div>
+  <p class="sec-intro">Los gastos se dividen al final. Las barras muestran el peso de cada rubro sobre el total estimado.</p>
+  <div class="budget">
+    <div class="brow"><span class="lbl">✈ Vuelos DXB↔Turquía (3 tramos × 2)</span><span class="val">700–850</span><span class="bar"><i style="width:23%"></i></span><span class="hint">Reservar YA — sube cada día. Paquete Saver/Ecojet incluye valija.</span></div>
+    <div class="brow"><span class="lbl">🏠 Airbnb Dubai — semana remota (7 noches)</span><span class="val">300–400</span><span class="bar"><i style="width:11%"></i></span><span class="hint">Al Barsha / Deira para bajar costo. Pedir velocidad de wifi.</span></div>
+    <div class="brow"><span class="lbl">🏨 Hotel Estambul (4 noches)</span><span class="val">250–340</span><span class="bar"><i style="width:9%"></i></span><span class="hint">Sirkeci o Karaköy, 3–4★ boutique.</span></div>
+    <div class="brow"><span class="lbl">🪨 Hotel cueva Göreme (4 noches)</span><span class="val">280–440</span><span class="bar"><i style="width:11%"></i></span><span class="hint">Con terraza panorámica = butaca VIP de globos.</span></div>
+    <div class="brow"><span class="lbl">🏙 Hotel Dubai final (6 noches)</span><span class="val">480–650</span><span class="bar"><i style="width:17%"></i></span><span class="hint">Rove Downtown ~USD 80/noche en verano.</span></div>
+    <div class="brow"><span class="lbl">🎈 Miradores de globos + extras Göreme</span><span class="val">10–20</span><span class="bar"><i style="width:1%"></i></span><span class="hint">Verlos es gratis o casi.</span></div>
+    <div class="brow"><span class="lbl">🕌 Actividades Turquía (museos, Green Tour, hamam)</span><span class="val">250–350</span><span class="bar"><i style="width:9%"></i></span></div>
+    <div class="brow"><span class="lbl">🐪 Actividades EAU (MOTF, safari, jet ski, snorkel, Louvre, vista)</span><span class="val">450–600</span><span class="bar"><i style="width:16%"></i></span></div>
+    <div class="brow"><span class="lbl">🍢 Comida (21 días)</span><span class="val">650–850</span><span class="bar"><i style="width:22%"></i></span><span class="hint">Turquía barata; en Dubai, cocinar algo en el Airbnb ayuda.</span></div>
+    <div class="brow"><span class="lbl">🚇 Transporte local</span><span class="val">200–280</span><span class="bar"><i style="width:8%"></i></span></div>
+    <div class="brow total"><span class="lbl">Total estimado</span><span class="val">≈ 3.100–3.600</span><span class="hint">Para llegar a 3.000: trago en rooftop en vez de cena con vista (–150), jet ski compartido (–50), hoteles en la punta baja del rango (–300).</span></div>
+  </div>
+</section>
+
+<!-- ════════ RESERVAS ════════ -->
+<section id="reservas">
+  <div class="sec-head"><h2>Checklist de reservas</h2><span class="tag" style="background:#b3372f">en orden de urgencia</span></div>
+  <p class="progress" id="prog">0 / 12 completadas</p>
+  <div class="check" id="checklist">
+    <label><input type="checkbox"><span><span class="when now">Hoy</span> Vuelo DXB→SAW sáb 27/6 (Pegasus/AJet/flydubai) — comparar precio TOTAL con valija: Saver/Ecojet, no la tarifa Light/Basic</span></label>
+    <label><input type="checkbox"><span><span class="when now">Hoy</span> Vuelo SAW→Kayseri mié 1/7</span></label>
+    <label><input type="checkbox"><span><span class="when now">Hoy</span> Vuelo Kayseri→DXB dom 5/7 (conexión Pegasus)</span></label>
+    <label><input type="checkbox"><span><span class="when">Esta semana</span> Airbnb Dubai semana remota (21–27/6) con buen wifi</span></label>
+    <label><input type="checkbox"><span><span class="when">Esta semana</span> Hotel cueva Göreme CON terraza panorámica — julio se agota</span></label>
+    <label><input type="checkbox"><span><span class="when">2 semanas</span> Hotel Estambul (Sirkeci/Karaköy) y hotel Dubai final (Downtown)</span></label>
+    <label><input type="checkbox"><span><span class="when">2 semanas</span> Slot Museum of the Future (lun 6/7, se agotan)</span></label>
+    <label><input type="checkbox"><span><span class="when">2 semanas</span> Slot gratuito Mezquita Sheikh Zayed (mar 7/7)</span></label>
+    <label><input type="checkbox"><span><span class="when">1 sem antes</span> Safari del desierto (mié 8/7) + tour o auto para Fujairah (jue 9/7)</span></label>
+    <label><input type="checkbox"><span><span class="when">1 sem antes</span> Reserva restaurante/rooftop con vista (vie 10/7) — At.mosphere exige reserva</span></label>
+    <label><input type="checkbox"><span><span class="when">Antes de salir</span> Seguro de viaje (cubre dune bashing) + avisar al banco</span></label>
+    <label><input type="checkbox"><span><span class="when">Antes de salir</span> eSIM (Airalo/Holafly regional) + mapas offline + Istanbulkart en app</span></label>
+  </div>
+</section>
+
+<!-- ════════ TIPS ════════ -->
+<section id="tips">
+  <div class="sec-head"><h2>Tips rápidos</h2></div>
+  <div class="tips">
+    <div class="tip"><h4>🇦🇪 EAU</h4><p>Ropa modesta en malls (hombros/rodillas), PDA con discreción, alcohol solo en lugares licenciados. Mezquita Sheikh Zayed: dress code estricto, prestan abaya. Pasaporte argentino: sin visa, 90 días.</p></div>
+    <div class="tip"><h4>🇹🇷 Turquía</h4><p>Mezquitas: descalzos y cubiertos (pañuelo para ella). Regatear arrancando al 40–50%. Taxis con BiTaksi o directamente tranvía. El té que ofrecen en las tiendas es genuino — aceptalo sin compromiso. Sin visa, 90 días.</p></div>
+    <div class="tip"><h4>💳 Plata</h4><p>En Turquía pagá en liras (la tarjeta convierte mejor que el cambio del aeropuerto). En EAU, tarjeta en todos lados. Efectivo chico para abras, souks y propinas (~5–10% en Turquía).</p></div>
+    <div class="tip"><h4>🎒 Valija</h4><p>Campera liviana (madrugadas de globos + AC ártico), zapatillas con agarre para los valles, máscara de snorkel propia, pashmina para mezquitas, protector 50+, adaptador tipo G para EAU, botella reutilizable.</p></div>
+    <div class="tip"><h4>🧳 Equipaje aéreo</h4><p>Pegasus/AJet internacional: tarifa base = solo bolso bajo asiento (40×30×15). Mochila + valija de cabina ⇒ paquete Saver/Ecojet (incluye además 20 kg en bodega). Vuelos domésticos turcos: valija de cabina permitida sin drama.</p></div>
+    <div class="tip"><h4>🌡 Clima</h4><p>Dubai: 41–45 °C, humedad alta — exterior solo 6:00–9:30 y de noche. Estambul: 28–30 °C agradable. Göreme: 30–33 °C seco de día, 15–18 °C de noche.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Precios relevados el 10/06/2026 — verificar al reservar · Hecho para Gabriel &amp; co. · Los globos se miran, no se abordan 🎈</footer>
+
+<script>
+// progreso del checklist (estado en memoria de la sesión)
+const boxes=document.querySelectorAll('#checklist input');
+const prog=document.getElementById('prog');
+function update(){
+  const done=[...boxes].filter(b=>b.checked).length;
+  prog.textContent=done+' / '+boxes.length+' completadas'+(done===boxes.length?' — ¡listos para volar! ✈️':'');
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+update();
+</script>
+</body>
+</html>
